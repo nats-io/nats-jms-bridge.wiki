@@ -14,13 +14,6 @@
 * [Set up TLS for Nats](https://docs.nats.io/developing-with-nats/security/tls) and [Nats Server set up for TLS](https://docs.nats.io/nats-server/configuration/securing_nats/tls)
 
 
-## Time track: 
-* March 16th - 4.5 hours starting ending at 2:30 PM. 
-* March 16th - 2 hour 10:PM to 12:00 AM
-* March 17th - 2 hour 10:AM to 12:00 PM
-* March 17th - 4 hours 3 PM to 7 PM 
-
-Total: 12.5 hours
 
 
 # Nats.io 
