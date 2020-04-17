@@ -197,23 +197,14 @@ public class BaseMessageWithHeaders implements BytesMessage {
             streamOut.writeInt(Protocol.createHashCode(headerBytes));
             streamOut.write(headerBytes);
 
-            //ystem.out.println("header bytes length " + headerBytes.length);
-            //ystem.out.println("header bytes hash " + Protocol.createHashCode(headerBytes));
-
-
             if (bodyBytes != null) {
-
-
                 streamOut.writeInt(bodyBytes.length);
                 streamOut.writeInt(Protocol.createHashCode(bodyBytes));
-                //ystem.out.println("body bytes length " + bodyBytes.length);
-                //ystem.out.println("body bytes hash " + Protocol.createHashCode(bodyBytes));
                 streamOut.write(bodyBytes);
             } else {
                 streamOut.write(0);
                 streamOut.write(0);
             }
-
 
         } catch (Exception e) {
             throw new MessageException("Can't write out message", e);
@@ -264,10 +255,7 @@ public class MessageBuilder {
 
                     //Read the body
                     final int bodyLength = dataInputStream.readInt();
-
-                    //ystem.out.println("body len " + bodyLength);
                     final int bodyHash = dataInputStream.readInt();
-                    //ystem.out.println("body hash " + bodyHash);
                     final byte[] bodyBuffer = new byte[bodyLength];
                     dataInputStream.read(bodyBuffer);
                     if (Protocol.createHashCode(bodyBuffer) != bodyHash) {
