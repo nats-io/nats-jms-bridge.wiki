@@ -1,4 +1,4 @@
-# Copy Headers.
+# Copying headers from JMS MQ to Nats and copying headers from Nats to JMS MQ Bridge Message Wire Protocol
 We defined a binary protocol to encode headers into a Nat's message and this allows us to pass headers from JMS through nats and back. The header copy is bidirectional. 
 
 * #38 JMS Bridge header copy test
