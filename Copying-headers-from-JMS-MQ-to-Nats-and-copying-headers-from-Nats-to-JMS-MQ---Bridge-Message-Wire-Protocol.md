@@ -57,7 +57,7 @@ Total loc: 5253
 
 ###  HEADERS
 
-*`<HEADER_LEN [int]>`
+* `<HEADER_LEN [int]>`
 * `<HEADER_HASH [int]>`
 * `<HEADER_JSON_OBJECT_BYTES [bytes]>`
 
