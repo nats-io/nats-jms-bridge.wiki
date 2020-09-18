@@ -34,7 +34,7 @@ You can find the source code for this example in [the main github repo for this 
 
 To extend the NATS JMS Bridge Admin just create a SpringApplication class as follows:
 
-#### src/main/java/com/example/mavenBridge/MavenBridgeApplication.java
+#### src/main/java/com/example/mavenBridge/MavenBridgeApplication.java - MavenBridgeApplication
 ```java
 
 package com.example.mavenBridge;
@@ -210,12 +210,16 @@ To build this project use the command `mvn package` as follows:
 
 To run the application do this after running the above build:
 
+Find the jar. 
+
 ```bash
 $ find . -name "*Bridge*.jar"
 
 
 ./target/mavenBridge-0.0.1-SNAPSHOT.jar
 ```  
+
+Run the jar with `java -jar`. 
 
 ```bash 
 java -jar ./target/mavenBridge-0.0.1-SNAPSHOT.jar
@@ -243,6 +247,73 @@ java -jar ./target/mavenBridge-0.0.1-SNAPSHOT.jar
 
 ```
  
+The above ran because the config in the directory `./BOOT-INF/classes/config/` which was specified with `MavenBridgeApplication` contains yaml config compatible with our CI/CD docker-compose file used to integration test the NATS JMS Bridge. 
+
+
+If you want to test this out fully, do the following.
+
+```
+git clone https://github.com/nats-io/nats-jms-mq-bridge.git
+cd nats-jms-mq-bridge
+
+## Run docker-deploy for integration testing NATS JMS Bridge  
+bin/build.sh localdev
+
+
+```
+
+```
+nats-server_1  | [1] 2020/09/18 00:26:38.851264 [INF] Starting nats-server version 2.1.6
+nats-server_1  | [1] 2020/09/18 00:26:38.851387 [INF] Git commit [8c8d6f8]
+nats-server_1  | [1] 2020/09/18 00:26:38.851797 [INF] Listening for client connections on 0.0.0.0:4222
+nats-server_1  | [1] 2020/09/18 00:26:38.851832 [INF] TLS required for client connections
+nats-server_1  | [1] 2020/09/18 00:26:38.851844 [INF] Server id is NDR5GY6NN253LXYNB7TSOWDTDDVRY3DQXU2P2MSLG5YUVJVCLX2AAFUP
+nats-server_1  | [1] 2020/09/18 00:26:38.851912 [INF] Server is ready
+ibm-mq_1       | 2020-09-18T00:26:38.899Z CPU architecture: amd64
+...
+ibm-mq_1       | 2020-09-18T00:26:42.047Z AMQ8024I: IBM MQ channel initiator started.
+active-mq_1    | 48000
+active-mq_1    |      _        _               _
+active-mq_1    |     / \  ____| |_  ___ __  __(_) _____
+active-mq_1    |    / _ \|  _ \ __|/ _ \  \/  | |/  __/
+active-mq_1    |   / ___ \ | \/ |_/  __/ |\/| | |\___ \
+active-mq_1    |  /_/   \_\|   \__\____|_|  |_|_|/___ /
+active-mq_1    |  Apache ActiveMQ Artemis 2.12.0
+...
+```
+
+Once the JMS and NATS servers are running, you can restart the NATS Bridge admin and then run the integration test. 
+
+Now run runIntegrationNatsToMQ tasks from the admin folder to run the integration tests. 
+
+```bash
+
+$ ./gradlew runIntegrationNatsToMQ
+
+
+## Output 
+...
+Call 98 of run 19
+Call 99 of run 19
+############### REPLY COUNT 2000 of 2000 in time 11434
+Running? true
+Started? true
+Errors? false
+TOTAL SENT ############### 2000 in time 1441
+```
+
+The task runIntegrationNatsToMQ just runs this gradle task which runs the class `IntegrationRequestReplyMain`. 
+ 
+#### build.gradle.kts - runIntegrationNatsToMQ
+```kotlin 
+    create<JavaExec>("runIntegrationNatsToMQ") {
+        main = "io.nats.bridge.admin.integration.IntegrationRequestReplyMain"
+        classpath = sourceSets["main"].runtimeClasspath
+    }
+
+```
+
+If `runIntegrationNatsToMQ` is missing just add it. It will be in the next release. 
 
 
  
